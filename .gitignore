@@ -1,0 +1,18 @@
+# ── Python ──
+__pycache__/
+*.pyc
+venv/
+
+# ── Secrets (never commit) ──
+.env
+
+# ── Business data (confidential — keep local) ──
+Test/
+work/
+
+# ── Local-only & personal files ──
+*.bak
+.workbuddy/
+install.bat
+启动应用.bat
+安装指南.txt
