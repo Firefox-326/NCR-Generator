@@ -1,0 +1,46 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ncr-generator"
+version = "0.1.0"
+description = "Automated English NCR (Non-Conformance Report) generator for quality management: turns a tally Excel ledger and defect photo folders into a 3-page Word report, powered by DeepSeek and Qwen-VL."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+authors = [{ name = "RUILIN HOU" }]
+keywords = ["NCR", "quality management", "streamlit", "LLM", "report generation"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Operating System :: OS Independent",
+    "Topic :: Office/Business",
+]
+dependencies = [
+    "streamlit==1.67.0",
+    "python-docx==1.2.0",
+    "openpyxl==3.1.5",
+    "pillow==12.3.0",
+    "lxml==6.1.1",
+    "openai==2.44.0",
+    "python-dotenv==1.2.4",
+]
+
+[project.scripts]
+ncr-generator = "run:main"
+
+[tool.setuptools]
+py-modules = [
+    "ai_mapper",
+    "app",
+    "config",
+    "deepseek_client",
+    "excel_reader",
+    "folder_scanner",
+    "product_db",
+    "report_generator",
+    "run",
+    "template_engine",
+    "terminology",
+    "vision_client",
+]

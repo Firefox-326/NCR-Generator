@@ -47,6 +47,9 @@ Qwen-VL API  ◄──── vision_client ─────┘
 | `template_engine.py` | Word template parsing & filling (python-docx) |
 | `report_generator.py` | CLI entry — generic `{{placeholder}}` mode + tally mode |
 | `config.py` | Environment loading & constants |
+| `run.py` | Console entry point — launches the Streamlit app |
+| `pyproject.toml` | Packaging metadata & the `ncr-generator` command |
+| `requirements.txt` | Pinned dependencies for reproducible installs |
 | `test_*.py` | Regression & E2E tests (matching, layout, leftover images, templates) |
 
 ## Tech stack
@@ -56,15 +59,13 @@ Python 3.10+ · Streamlit · python-docx · openpyxl · Pillow · DeepSeek API (
 ## Quick start
 
 1. Install **Python 3.12+** from [python.org](https://www.python.org/downloads/) — tick **"Add Python to PATH"**.
-2. Create a virtual environment and install dependencies:
+2. Install the package — dependencies are pulled in automatically and a `ncr-generator` launch command is created:
 
    ```bash
-   python -m venv venv
-   venv\Scripts\activate      # Windows · macOS/Linux: source venv/bin/activate
-   pip install -r requirements.txt
+   pip install -e .
    ```
 
-   (In mainland China, append `-i https://pypi.tuna.tsinghua.edu.cn/simple` to the `pip` command for a faster mirror.)
+   (In mainland China, append `-i https://pypi.tuna.tsinghua.edu.cn/simple` for a faster mirror. Prefer an isolated environment? Run `python -m venv venv`, activate it, then install as above. No install at all? Use `pip install -r requirements.txt` and launch with `streamlit run app.py`.)
 
 3. Copy [`.env.example`](.env.example) to `.env` and fill in your API keys:
    - `DEEPSEEK_API_KEY` — required for translation / polishing / non-standard Excel parsing. Get one at [platform.deepseek.com](https://platform.deepseek.com/).
@@ -72,7 +73,7 @@ Python 3.10+ · Streamlit · python-docx · openpyxl · Pillow · DeepSeek API (
 4. Launch the app:
 
    ```bash
-   streamlit run app.py
+   ncr-generator
    ```
 
    The UI opens at http://localhost:8501.
