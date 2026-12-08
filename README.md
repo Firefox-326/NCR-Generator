@@ -85,11 +85,18 @@ The sidebar walks through 7 steps: upload a Word template (pin it for reuse) + t
 
 ## Screenshots
 
-<!-- TODO: add screenshots here, e.g.:
-     docs/screenshots/01-upload.png
-     docs/screenshots/02-crop-confirm.png
-     docs/screenshots/03-report.png
--->
+**1. Upload & configuration** — the 7-step sidebar guides the whole workflow
+
+![Upload page (part 1)](docs/screenshots/01-upload.jpg)
+![Upload page (part 2)](docs/screenshots/01-upload-2.jpg)
+
+**2. Crop confirmation** — human-in-the-loop review of every photo before generation
+
+![Crop confirmation](docs/screenshots/02-crop-confirm.jpg)
+
+**3. Generated report** — three-page English Word output (page 1: product info + rejected items)
+
+![Generated report](docs/screenshots/03-report.png)
 
 ## License
 
